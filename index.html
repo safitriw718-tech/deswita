@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DESWITA NURANI | Portofolio Teknik Komputer & Jaringan (TKJ)</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Orbitron (Cyberpunk Heading) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome untuk Ikon Jaringan & Sosial Media -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cyber: ['Orbitron', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cyberDark: '#070913',
+            cyberCard: '#0f1326',
+            neonCyan: '#00f3ff',
+            neonPurple: '#b829ea',
+            neonPink: '#ff007f',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Latar Belakang Grid Cyberpunk */
+    body {
+      background-color: #070913;
+      color: #e2e8f0;
+      background-image: 
+        linear-gradient(to right, rgba(0, 243, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 41, 234, 0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow-x: hidden;
+    }
+
+    /* Efek Teks Neon */
+    .text-glow-cyan {
+      text-shadow: 0 0 10px rgba(0, 243, 255, 0.7), 0 0 25px rgba(0, 243, 255, 0.4);
+    }
+    .text-glow-pink {
+      text-shadow: 0 0 10px rgba(255, 0, 127, 0.7), 0 0 25px rgba(255, 0, 127, 0.4);
+    }
+
+    /* Efek Bingkai & Kartu Neon */
+    .neon-card {
+      background: rgba(15, 19, 38, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 243, 255, 0.25);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .neon-card:hover {
+      border-color: #00f3ff;
+      box-shadow: 0 0 20px rgba(0, 243, 255, 0.35), inset 0 0 12px rgba(0, 243, 255, 0.15);
+      transform: translateY(-6px);
+    }
+
+    .neon-card-purple:hover {
+      border-color: #b829ea;
+      box-shadow: 0 0 20px rgba(184, 41, 234, 0.4), inset 0 0 12px rgba(184, 41, 234, 0.15);
+    }
+
+    .neon-card-pink:hover {
+      border-color: #ff007f;
+      box-shadow: 0 0 20px rgba(255, 0, 127, 0.4), inset 0 0 12px rgba(255, 0, 127, 0.15);
+    }
+
+    /* Animasi Cincin Berputar di Foto Profil */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .avatar-ring {
+      background: conic-gradient(from 0deg, #00f3ff, #b829ea, #ff007f, #00f3ff);
+      animation: spinSlow 6s linear infinite;
+    }
+
+    /* Animasi Melayang Halus */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Kursor Teks Mengetik */
+    .typing-cursor::after {
+      content: '|';
+      color: #00f3ff;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Efek Reveal saat Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.7s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neonPink selection:text-white">
+
+  <!-- Cahaya Latar Belakang (Ambient Glow) -->
+  <div class="fixed top-0 left-0 w-80 h-80 bg-neonCyan/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-0 right-0 w-96 h-96 bg-neonPurple/15 rounded-full blur-[130px] pointer-events-none -z-10"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 w-full z-50 bg-cyberDark/80 backdrop-blur-md border-b border-neonCyan/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo / Nama -->
+      <a href="#beranda" class="font-cyber font-bold text-lg sm:text-xl tracking-wider text-white flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-neonCyan shadow-[0_0_10px_#00f3ff]"></span>
+        <span>DESWITA<span class="text-neonCyan">.TKJ</span></span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+        <a href="#beranda" class="text-slate-300 hover:text-neonCyan transition">Beranda</a>
+        <a href="#tentang-tkj" class="text-slate-300 hover:text-neonCyan transition">Tentang TKJ</a>
+        <a href="#galeri" class="text-slate-300 hover:text-neonCyan transition">Galeri Praktikum</a>
+        <a href="#kontak" class="px-4 py-2 rounded-full border border-neonPink text-neonPink hover:bg-neonPink hover:text-white hover:shadow-[0_0_15px_#ff007f] transition">
+          Hubungi Saya
+        </a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden text-neonCyan text-2xl p-2 focus:outline-none">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Dropdown Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cyberCard border-b border-neonCyan/30 px-6 py-4 space-y-3">
+      <a href="#beranda" class="block text-slate-200 hover:text-neonCyan font-medium py-1">Beranda</a>
+      <a href="#tentang-tkj" class="block text-slate-200 hover:text-neonCyan font-medium py-1">Tentang TKJ & Keahlian</a>
+      <a href="#galeri" class="block text-slate-200 hover:text-neonCyan font-medium py-1">Galeri Praktikum</a>
+      <a href="#kontak" class="block text-neonPink font-semibold py-1">Kontak & Sosial Media</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="beranda" class="pt-28 pb-20 md:pt-36 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12">
+      
+      <!-- Teks Perkenalan -->
+      <div class="w-full md:w-3/5 text-center md:text-left space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neonCyan/10 border border-neonCyan/40 text-neonCyan text-xs sm:text-sm font-semibold tracking-wider uppercase">
+          <i class="fa-solid fa-network-wired"></i>
+          <span>Jurusan Teknik Komputer & Jaringan</span>
+        </div>
+
+        <h1 class="font-cyber text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+          Halo, Saya <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonCyan via-neonPurple to-neonPink text-glow-cyan">
+            DESWITA NURANI
+          </span>
+        </h1>
+
+        <!-- Animasi Teks Mengetik -->
+        <div class="h-8 sm:h-10 flex items-center justify-center md:justify-start">
+          <p class="font-cyber text-base sm:text-xl text-neonCyan tracking-wide">
+            &gt; <span id="typing-text" class="typing-cursor"></span>
+          </p>
+        </div>
+
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto md:mx-0">
+          Siswi kompeten di bidang <strong class="text-white">Teknik Komputer dan Jaringan (TKJ)</strong>. Berfokus pada konfigurasi jaringan MikroTik & Cisco, administrasi server Linux, perakitan perangkat keras, serta instalasi infrastruktur fiber optik.
+        </p>
+
+        <!-- Tombol Aksi -->
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-2">
+          <a href="#galeri" class="px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base bg-gradient-to-r from-neonCyan to-blue-500 text-cyberDark shadow-[0_0_20px_rgba(0,243,255,0.5)] hover:shadow-[0_0_30px_rgba(0,243,255,0.85)] hover:scale-105 transition">
+            <i class="fa-solid fa-laptop-code mr-2"></i>Lihat Praktikum TKJ
+          </a>
+          <a href="#kontak" class="px-6 py-3.5 rounded-xl font-bold text-sm sm:text-base border-2 border-neonPurple text-white hover:bg-neonPurple/20 hover:shadow-[0_0_20px_rgba(184,41,234,0.6)] transition">
+            <i class="fa-solid fa-paper-plane mr-2 text-neonPink"></i>Kontak & Sosmed
+          </a>
+        </div>
+      </div>
+
+      <!-- Foto Profil Utama dengan Cincin Neon -->
+      <div class="w-full md:w-2/5 flex justify-center">
+        <div class="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 animate-float">
+          <!-- Lingkaran Neon Berputar -->
+          <div class="absolute inset-0 rounded-full avatar-ring p-1.5 shadow-[0_0_35px_rgba(0,243,255,0.45)]">
+            <div class="w-full h-full bg-cyberDark rounded-full p-2">
+              
+              <!-- =========================================================================
+                   GANTI FOTO PROFIL DI SINI: 
+                   Ganti link di dalam src="..." dengan link foto Anda yang berakhiran .jpg 
+                   ========================================================================= -->
+              <img 
+                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80.jpg" 
+                alt="Foto Profil Deswita Nurani - TKJ" 
+                onerror="this.src='https://placehold.co/600x600/0f1326/00f3ff?text=DESWITA+NURANI'"
+                class="w-full h-full object-cover rounded-full border-2 border-neonCyan/50"
+              >
+
+            </div>
+          </div>
+
+          <!-- Badge Status TKJ -->
+          <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-cyberCard border border-neonPink px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(255,0,127,0.5)] whitespace-nowrap">
+            <span class="text-xs font-cyber font-bold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+              NETWORK ENGINEER
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== TENTANG TKJ & KEAHLIAN ==================== -->
+  <section id="tentang-tkj" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-neonPink font-cyber text-xs sm:text-sm font-bold tracking-widest uppercase">Kompetensi Keahlian</span>
+      <h2 class="font-cyber text-2xl sm:text-4xl font-bold text-white mt-2">
+        Mengenal Jurusan <span class="text-neonCyan text-glow-cyan">TKJ</span>
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base mt-4 leading-relaxed">
+        <strong>Teknik Komputer dan Jaringan (TKJ)</strong> adalah jurusan teknologi informasi yang mempelajari seluk-beluk perakitan komputer, instalasi sistem operasi, pengelolaan server, hingga perancangan jaringan lokal (LAN) dan luas (WAN).
+      </p>
+    </div>
+
+    <!-- Grid 4 Kartu Keahlian -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Skill 1 -->
+      <div class="neon-card rounded-2xl p-6 reveal">
+        <div class="w-14 h-14 rounded-xl bg-neonCyan/15 border border-neonCyan/40 flex items-center justify-center text-neonCyan text-2xl mb-5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+          <i class="fa-solid fa-server"></i>
+        </div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">MikroTik & Cisco</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Konfigurasi Router, Manajemen Bandwidth, Hotspot Login, VLAN, Firewall, dan Routing Statis maupun Dinamis.
+        </p>
+      </div>
+
+      <!-- Skill 2 -->
+      <div class="neon-card neon-card-purple rounded-2xl p-6 reveal">
+        <div class="w-14 h-14 rounded-xl bg-neonPurple/15 border border-neonPurple/40 flex items-center justify-center text-neonPurple text-2xl mb-5 shadow-[0_0_15px_rgba(184,41,234,0.25)]">
+          <i class="fa-solid fa-microchip"></i>
+        </div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">Perakitan & Hardware</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Perakitan PC/Laptop, instalasi BIOS & OS (Windows/Linux), diagnosa kerusakan, serta perawatan perangkat keras.
+        </p>
+      </div>
+
+      <!-- Skill 3 -->
+      <div class="neon-card neon-card-pink rounded-2xl p-6 reveal">
+        <div class="w-14 h-14 rounded-xl bg-neonPink/15 border border-neonPink/40 flex items-center justify-center text-neonPink text-2xl mb-5 shadow-[0_0_15px_rgba(255,0,127,0.25)]">
+          <i class="fa-brands fa-linux"></i>
+        </div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">Server Linux</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Administrasi Debian & Ubuntu Server: konfigurasi DNS Server, Web Server (Apache/Nginx), DHCP, dan SSH Remote.
+        </p>
+      </div>
+
+      <!-- Skill 4 -->
+      <div class="neon-card rounded-2xl p-6 reveal">
+        <div class="w-14 h-14 rounded-xl bg-neonCyan/15 border border-neonCyan/40 flex items-center justify-center text-neonCyan text-2xl mb-5 shadow-[0_0_15px_rgba(0,243,255,0.25)]">
+          <i class="fa-solid fa-ethernet"></i>
+        </div>
+        <h3 class="font-cyber text-lg font-bold text-white mb-2">Fiber Optik & LAN</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Crimping kabel UTP (Straight & Cross), penyambungan kabel Fiber Optik (Splicing), serta pengujian redaman OTDR/OPM.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== GALERI PRAKTIKUM & PROYEK TKJ ==================== -->
+  <section id="galeri" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-neonCyan font-cyber text-xs sm:text-sm font-bold tracking-widest uppercase">Dokumentasi Kegiatan</span>
+      <h2 class="font-cyber text-2xl sm:text-4xl font-bold text-white mt-2">
+        Galeri Praktikum <span class="text-neonPink text-glow-pink">TKJ</span>
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base mt-3">
+        Dokumentasi kegiatan praktik jaringan, instalasi perangkat keras, dan konfigurasi server di laboratorium TKJ.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      <!-- Foto Praktikum 1 -->
+      <div class="neon-card rounded-2xl overflow-hidden group reveal">
+        <div class="relative h-56 overflow-hidden">
+          <!-- =========================================================================
+               GANTI FOTO PRAKTIKUM 1 DI SINI: masukkan link https://...jpg 
+               ========================================================================= -->
+          <img 
+            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80.jpg" 
+            alt="Konfigurasi Server dan Jaringan" 
+            onerror="this.src='https://placehold.co/800x500/0f1326/00f3ff?text=Konfigurasi+Server+TKJ'"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-cyberDark via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-cyber bg-neonCyan/20 border border-neonCyan text-neonCyan">
+            NETWORKING
+          </span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-cyber text-lg font-bold text-white mb-2">Konfigurasi Router & Switch</h3>
+          <p class="text-slate-400 text-sm">
+            Praktik manajemen lalu lintas data, pembagian IP Address, dan pengaturan keamanan jaringan menggunakan MikroTik.
+          </p>
+        </div>
+      </div>
+
+      <!-- Foto Praktikum 2 -->
+      <div class="neon-card neon-card-purple rounded-2xl overflow-hidden group reveal">
+        <div class="relative h-56 overflow-hidden">
+          <!-- =========================================================================
+               GANTI FOTO PRAKTIKUM 2 DI SINI: masukkan link https://...jpg 
+               ========================================================================= -->
+          <img 
+            src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80.jpg" 
+            alt="Instalasi Kabel LAN dan Crimping" 
+            onerror="this.src='https://placehold.co/800x500/0f1326/b829ea?text=Instalasi+Kabel+LAN'"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-cyberDark via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-cyber bg-neonPurple/20 border border-neonPurple text-purple-300">
+            CABLING & LAN
+          </span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-cyber text-lg font-bold text-white mb-2">Crimping Kabel UTP & Fiber</h3>
+          <p class="text-slate-400 text-sm">
+            Pemasangan konektor RJ-45 susunan Straight/Cross serta pengujian konektivitas antar perangkat menggunakan LAN Tester.
+          </p>
+        </div>
+      </div>
+
+      <!-- Foto Praktikum 3 -->
+      <div class="neon-card neon-card-pink rounded-2xl overflow-hidden group reveal">
+        <div class="relative h-56 overflow-hidden">
+          <!-- =========================================================================
+               GANTI FOTO PRAKTIKUM 3 DI SINI: masukkan link https://...jpg 
+               ========================================================================= -->
+          <img 
+            src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80.jpg" 
+            alt="Perakitan Komputer dan Troubleshooting" 
+            onerror="this.src='https://placehold.co/800x500/0f1326/ff007f?text=Perakitan+Komputer'"
+            class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-cyberDark via-transparent to-transparent"></div>
+          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-cyber bg-neonPink/20 border border-neonPink text-pink-300">
+            HARDWARE
+          </span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-cyber text-lg font-bold text-white mb-2">Perakitan & Troubleshooting PC</h3>
+          <p class="text-slate-400 text-sm">
+            Merakit komponen motherboard, prosesor, RAM, hingga instalasi sistem operasi dan optimasi performa komputer.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== KONTAK & SOSIAL MEDIA ==================== -->
+  <section id="kontak" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+    <div class="neon-card rounded-3xl p-8 sm:p-12 border border-neonCyan/40 relative overflow-hidden reveal">
+      
+      <!-- Dekorasi Sudut Neon -->
+      <div class="absolute -top-20 -right-20 w-56 h-56 bg-neonPink/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-neonCyan font-cyber text-xs sm:text-sm font-bold tracking-widest uppercase">Terhubung Dengan Saya</span>
+        <h2 class="font-cyber text-2xl sm:text-4xl font-bold text-white mt-2">
+          Kontak & <span class="text-neonPurple">Sosial Media</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base mt-3">
+          Jangan ragu untuk menghubungi saya melalui WhatsApp, Email, atau mengikuti akun media sosial saya di bawah ini.
+        </p>
+      </div>
+
+      <!-- Kartu Kontak Utama: WhatsApp & Email -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+        
+        <!-- Link Langsung ke WhatsApp -->
+        <a href="https://wa.me/6281382933454?text=Halo%20Deswita%20Nurani,%20saya%20melihat%20website%20portofolio%20TKJ%20kamu." target="_blank" rel="noopener noreferrer" 
+           class="flex items-center gap-4 p-5 rounded-2xl bg-cyberDark/90 border border-emerald-400/40 hover:border-emerald-400 hover:shadow-[0_0_25px_rgba(52,211,153,0.4)] transition group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">WhatsApp / Telepon</p>
+            <p class="text-white font-bold text-base sm:text-lg truncate">081382933454</p>
+          </div>
+        </a>
+
+        <!-- Link Email -->
+        <a href="mailto:maharanideswita292@gmail.com" 
+           class="flex items-center gap-4 p-5 rounded-2xl bg-cyberDark/90 border border-neonCyan/40 hover:border-neonCyan hover:shadow-[0_0_25px_rgba(0,243,255,0.4)] transition group">
+          <div class="w-12 h-12 rounded-xl bg-neonCyan/20 text-neonCyan flex items-center justify-center text-2xl group-hover:scale-110 transition">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-xs text-neonCyan font-semibold uppercase tracking-wider">Email Resmi</p>
+            <p class="text-white font-bold text-sm sm:text-base truncate">maharanideswita292@gmail.com</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Tombol Sosial Media dengan Efek Neon Hover -->
+      <div class="text-center">
+        <p class="text-xs font-cyber text-slate-400 uppercase tracking-widest mb-5">Ikuti Sosial Media Deswita Nurani</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          
+          <!-- TikTok -->
+          <a href="https://www.tiktok.com/@rany_nurani" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-cyberDark border border-slate-700 hover:border-neonCyan hover:shadow-[0_0_20px_rgba(0,243,255,0.5)] hover:-translate-y-1 transition group">
+            <i class="fa-brands fa-tiktok text-2xl text-white group-hover:text-neonCyan transition"></i>
+            <span class="font-bold text-sm text-slate-200">TikTok</span>
+            <span class="text-xs text-slate-400 truncate max-w-full">@rany_nurani</span>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/_raninurani_?igsh=cTVmazc1Y3R0ZWV2&utm_source=qri" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-cyberDark border border-slate-700 hover:border-neonPink hover:shadow-[0_0_20px_rgba(255,0,127,0.5)] hover:-translate-y-1 transition group">
+            <i class="fa-brands fa-instagram text-2xl text-white group-hover:text-neonPink transition"></i>
+            <span class="font-bold text-sm text-slate-200">Instagram</span>
+            <span class="text-xs text-slate-400 truncate max-w-full">@_raninurani_</span>
+          </a>
+
+          <!-- YouTube -->
+          <a href="https://www.youtube.com/@deswitamaharani-q7r1t" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-cyberDark border border-slate-700 hover:border-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.5)] hover:-translate-y-1 transition group">
+            <i class="fa-brands fa-youtube text-2xl text-white group-hover:text-red-500 transition"></i>
+            <span class="font-bold text-sm text-slate-200">YouTube</span>
+            <span class="text-xs text-slate-400 truncate max-w-full">Deswita Maharani</span>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://www.facebook.com/profile.php?id=61552594211529&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
+             class="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-cyberDark border border-slate-700 hover:border-blue-500 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] hover:-translate-y-1 transition group">
+            <i class="fa-brands fa-facebook text-2xl text-white group-hover:text-blue-400 transition"></i>
+            <span class="font-bold text-sm text-slate-200">Facebook</span>
+            <span class="text-xs text-slate-400 truncate max-w-full">Deswita Nurani</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-neonCyan/20 py-8 text-center text-slate-400 text-xs sm:text-sm px-4">
+    <p class="font-cyber text-white mb-1">DESWITA NURANI — TEKNIK KOMPUTER & JARINGAN</p>
+    <p>&copy; <span id="year"></span> Dibuat dengan tema Cyberpunk Neon. Siap di-hosting di GitHub Pages.</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+  <script>
+    // 1. Set Tahun Otomatis di Footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Tutup menu mobile saat link diklik
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Animasi Teks Mengetik (Typing Effect)
+    const texts = [
+      "Teknik Komputer & Jaringan",
+      "Konfigurasi MikroTik & Cisco",
+      "Administrasi Server Linux",
+      "Instalasi Fiber Optik & LAN"
+    ];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById('typing-text');
+
+    function typeEffect() {
+      const currentText = texts[textIndex];
+      
+      if (isDeleting) {
+        typingElement.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingElement.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 45 : 90;
+
+      if (!isDeleting && charIndex === currentText.length) {
+        speed = 1800; // Jeda setelah selesai mengetik
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 4. Animasi Muncul Saat Scroll (Scroll Reveal)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
